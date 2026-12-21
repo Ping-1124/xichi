@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#e8edf3">
+  <title>栖迟 · QICHI — 校园树洞与小确幸</title>
+  <meta name="description" content="汇佳栖迟社团：写下心事，收藏日常的微光。">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <script>try{const t=localStorage.getItem('qichi-theme');if(['light','dark','system'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+  <script type="module" crossorigin src="./assets/index-CAliR5ov.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-N517mv-c.css">
+</head>
+<body>
+<div class="site public-site" id="site">
+<header class="topbar"><div class="nav-inner">
+  <a href="#moments" class="brand" aria-label="栖迟首页"><span class="brandmark" aria-hidden="true"><span class="brand-orbit"></span></span><span><b>栖迟</b><small>QICHI · TREE HOLE</small></span></a>
+  <nav aria-label="页面导航"><button data-tab="write"><span>来信</span><small>Write</small></button><button data-tab="read"><span>树洞</span><small>Letters</small></button><button data-tab="moments" class="nav-active"><span>小确幸</span><small>Moments</small></button></nav>
+  <a href="#admin" class="admin-link">社团管理</a>
+</div></header>
+<div class="setup-banner" id="setup-banner" role="status" hidden></div>
+<main class="workspace moments-workspace" id="public-main">
+  <aside class="intro"><div class="intro-inner">
+    <div class="eyebrow">汇佳 · 栖迟社团</div>
+    <h1 id="hero-title">Little things,<br><em>lasting light.</em></h1>
+    <p class="intro-en" id="hero-subtitle">日常的微光，也值得被收藏。</p><div class="intro-rule"></div>
+    <p class="intro-copy" id="hero-copy">把生活里细小的幸福拍下来。<br>一束光、一顿饭、一片天空，<br>都是值得记住的片刻。</p>
+    <div class="art" aria-hidden="true"><div class="art-glow"></div><div class="art-orb"></div><div class="art-ripple"></div><div class="art-ring"></div><div class="art-shimmer"></div><div class="art-spark"></div></div>
+    <div class="privacy-note"><span class="lock" aria-hidden="true"></span><div><b id="privacy-title">分享之前，尊重彼此的隐私。</b><p>所有公开内容均需授权及审核。</p></div></div>
+  </div></aside>
+  <section class="content" id="public-content">
+    <div id="write-panel" class="formpanel" hidden>
+      <div class="form-heading"><div><span class="small-en">LETTERS / PRIVATE JOURNAL</span><h2>写给树洞 <em>Dear Qichi.</em></h2><p>随心写下你的故事，选一种喜欢的署名方式。</p></div></div>
+      <form id="letter-form">
+        <div class="field"><label for="letter-title">标题 <span>选填</span></label><input id="letter-title" maxlength="80" placeholder="给这封信起个名字"></div>
+        <div class="field"><label for="letter-body">你的来信 *</label><textarea id="letter-body" maxlength="3000" required placeholder="亲爱的树洞，今天我想说……" rows="6"></textarea><p class="counter" id="letter-count">0 / 3000</p></div>
+        <fieldset class="field signature-group"><legend>署名方式 *</legend><div class="mode-grid">
+          <label class="mode-card selected"><input type="radio" name="letter-author" value="anonymous" checked><span class="mode-radio"></span><b>匿名</b><small>Anonymous</small><span class="mode-desc">不填写任何署名</span></label>
+          <label class="mode-card"><input type="radio" name="letter-author" value="nickname"><span class="mode-radio"></span><b>网名</b><small>Nickname</small><span class="mode-desc">用你喜欢的名字</span></label>
+          <label class="mode-card"><input type="radio" name="letter-author" value="realname"><span class="mode-radio"></span><b>实名</b><small>Real name</small><span class="mode-desc">使用真实姓名</span></label>
+        </div><div class="field signature-name" hidden><label for="letter-name">你的署名 *</label><input id="letter-name" maxlength="40" placeholder="输入署名"></div></fieldset>
+        <fieldset class="consent"><legend>公开授权</legend><label class="consent-option"><input type="radio" name="letter-consent" value="private" checked><span><b>仅树洞社团可见</b><small>不公开，只希望被倾听。</small></span></label><label class="consent-option"><input type="radio" name="letter-consent" value="public"><span><b>同意审核后公开</b><small>授权社团在本平台公开来信及署名。</small></span></label></fieldset>
+        <p class="guidance">请勿填写学号、联系方式或他人的可识别信息。树洞并非紧急求助渠道，如需立即帮助，请联系老师、家长或校内支持人员。</p>
+        <div id="letter-notice" class="form-notice" role="status"></div><button class="primary" id="letter-submit" type="submit">投递心事 · Send letter</button>
+      </form>
+    </div>
+    <div id="read-panel" class="archive-panel" hidden>
+      <div class="form-heading"><div><span class="small-en">LETTERS FROM THE TREE HOLE</span><h2>树洞来信 <em>Letters.</em></h2><p>经过投稿者授权、社团审核的故事。</p></div><button class="secondary" id="letters-refresh">刷新</button></div>
+      <div id="letter-feed" class="post-list" aria-live="polite"></div><button id="letters-more" class="secondary load-more" hidden>加载更多</button>
+    </div>
+    <div id="moments-panel" class="moments-panel">
+      <div class="moments-heading"><div><span class="small-en">MOMENTS / PHOTO DIARY</span><h2>小确幸 <em>Moments.</em></h2><p>收藏日常中那些让你感到幸福的瞬间。</p></div><button class="primary inline" id="compose-toggle" type="button">＋ 发布</button></div>
+      <form id="moment-form" class="moment-composer" hidden>
+        <div class="composer-head"><h3>Share a little happiness.</h3><span id="photo-count">0 / 9</span></div>
+        <label for="moment-caption">照片故事 · Caption（选填）</label><textarea id="moment-caption" maxlength="1000" rows="3" placeholder="今天的幸福是……"></textarea>
+        <div id="upload-preview" class="upload-preview"></div><input type="file" id="image-input" accept="image/jpeg,image/png,image/webp" multiple hidden><button type="button" id="add-photo" class="upload-add">＋ 添加照片 <small>1–9 photos</small></button>
+        <p class="guidance">最多 9 张图片。网页会压缩照片、生成缩略图并移除常见拍摄元数据。</p>
+        <fieldset class="field signature-group"><legend>署名 / Signature</legend><div class="mode-grid compact-modes"><label class="mode-card selected"><input type="radio" name="moment-author" value="anonymous" checked><span class="mode-radio"></span><b>匿名</b><small>Anonymous</small></label><label class="mode-card"><input type="radio" name="moment-author" value="nickname"><span class="mode-radio"></span><b>网名</b><small>Nickname</small></label><label class="mode-card"><input type="radio" name="moment-author" value="realname"><span class="mode-radio"></span><b>实名</b><small>Real name</small></label></div><div class="field signature-name" hidden><label for="moment-name">你的署名 *</label><input id="moment-name" maxlength="40" placeholder="输入署名"></div></fieldset>
+        <label class="moment-consent"><input type="checkbox" id="moment-consent" required><span>我拥有照片发布权限，并同意审核后公开。请勿上传未经他人允许的可识别面孔、私人信息或不适当内容。</span></label>
+        <div id="moment-notice" class="form-notice" role="status"></div><button class="primary" id="moment-submit" type="submit">提交照片 · Submit moment</button>
+      </form>
+      <div class="feed-heading"><div><b>最新瞬间</b> <small>Recent moments</small></div><div class="feed-actions"><button class="secondary" id="layout-toggle" type="button" aria-label="切换浏览布局">瀑布流</button><button class="secondary" id="moments-refresh">刷新</button></div></div>
+      <div id="moment-feed" class="moment-feed mosaic" aria-live="polite"></div><button id="moments-more" class="secondary load-more" hidden>加载更多</button>
+    </div>
+  </section>
+</main>
+<main class="admin-main" id="admin-main" hidden>
+  <div class="login-wrap" id="admin-login">
+    <div class="login-card"><p class="small-en">QICHI CLUB · ADMIN</p><h1>社团管理 <em>Studio</em></h1><p>仅允许经学校授权并由 Firebase 管理员名单批准的账户进入。</p><form id="admin-login-form"><div class="field"><label for="admin-email">管理员邮箱</label><input type="email" id="admin-email" required autocomplete="username" placeholder="admin@example.com"></div><div class="field"><label for="admin-password">管理员密码</label><input type="password" id="admin-password" required autocomplete="current-password" placeholder="输入 Firebase Auth 管理员密码"></div><p role="status" class="form-notice" id="admin-login-notice"></p><button type="submit" id="admin-login-submit" class="primary">进入管理后台</button></form></div>
+  </div>
+  <section id="admin-dashboard" hidden>
+    <div class="admin-module-tabs"><button class="secondary" data-admin-tab="moments">照片帖 Moments</button><button class="secondary" data-admin-tab="letters">文字来信 Letters</button><button class="secondary" id="admin-signout">退出管理</button></div>
+    <div class="admin-heading"><div><div class="small-en">QICHI / MODERATION STUDIO</div><h1 id="admin-heading">照片帖管理 <em>Moments.</em></h1><p>审核投稿、保护隐私，并决定是否公开获得授权的内容。</p></div><button class="secondary" id="admin-refresh">刷新</button></div>
+    <div class="stats" id="admin-stats"></div><p id="admin-notice" class="form-notice" role="status"></p>
+    <div class="admin-grid"><div class="inbox"><div class="inbox-tools"><input type="search" id="admin-search" placeholder="搜索已加载的内容或署名"><select id="admin-filter" aria-label="筛选状态"><option value="all">全部</option><option value="pending">待审核</option><option value="reviewed">已审阅</option><option value="published">已公开</option></select></div><p class="inbox-count" id="admin-count"></p><div id="admin-list" class="inbox-list"></div><button class="secondary load-more" id="admin-more" hidden>加载更多</button></div><div id="admin-detail" class="detail"></div></div>
+    <p class="admin-privacy">仅查看履职必要内容，不得转发私密来信及未授权的照片。删除不会撤回他人在此前保存的截图或副本。</p>
+  </section>
+</main>
+<footer><span>栖迟社团 · 汇佳校园树洞</span><div class="theme-switch"><label for="theme-select">外观</label><select id="theme-select" aria-label="网站外观"><option value="system">跟随系统</option><option value="light">浅色 Light</option><option value="dark">深色 Dark</option></select></div><a href="#admin">管理员入口</a></footer>
+</div>
+<div id="lightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-label="照片大图" hidden>
+  <div class="lightbox-top"><span id="lightbox-count"></span><button id="lightbox-close" aria-label="关闭照片">✕</button></div><div id="lightbox-stage" class="lightbox-stage"><button id="lightbox-prev" class="lightbox-arrow prev" aria-label="上一张">‹</button><img id="lightbox-image" alt="照片大图"><button id="lightbox-next" class="lightbox-arrow next" aria-label="下一张">›</button></div><div class="lightbox-dots" id="lightbox-dots"></div><span id="lightbox-status" role="status"></span>
+</div>
+</body>
+</html>
