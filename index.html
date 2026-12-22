@@ -3,33 +3,35 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#e8edf3">
-  <title>栖迟 · QICHI — 校园树洞与小确幸</title>
+  <title>XICHI 栖迟 — The Tree Hole</title>
   <meta name="description" content="汇佳栖迟社团：写下心事，收藏日常的微光。">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <script>try{const t=localStorage.getItem('qichi-theme');if(['light','dark','system'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
-  <script type="module" crossorigin src="./assets/index-CAliR5ov.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-N517mv-c.css">
+  <script type="module" crossorigin src="./assets/index-CzqO3TO5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B5lJrK7Y.css">
 </head>
 <body>
 <div class="site public-site" id="site">
 <header class="topbar"><div class="nav-inner">
-  <a href="#moments" class="brand" aria-label="栖迟首页"><span class="brandmark" aria-hidden="true"><span class="brand-orbit"></span></span><span><b>栖迟</b><small>QICHI · TREE HOLE</small></span></a>
+  <a href="#moments" class="brand" aria-label="栖迟首页"><span class="wordmark">Xichi<span aria-hidden="true">✦</span></span><span class="brand-cn">栖迟<br><small>THE TREE HOLE</small></span></a>
   <nav aria-label="页面导航"><button data-tab="write"><span>来信</span><small>Write</small></button><button data-tab="read"><span>树洞</span><small>Letters</small></button><button data-tab="moments" class="nav-active"><span>小确幸</span><small>Moments</small></button></nav>
   <a href="#admin" class="admin-link">社团管理</a>
 </div></header>
 <div class="setup-banner" id="setup-banner" role="status" hidden></div>
 <main class="workspace moments-workspace" id="public-main">
-  <aside class="intro"><div class="intro-inner">
-    <div class="eyebrow">汇佳 · 栖迟社团</div>
-    <h1 id="hero-title">Little things,<br><em>lasting light.</em></h1>
-    <p class="intro-en" id="hero-subtitle">日常的微光，也值得被收藏。</p><div class="intro-rule"></div>
-    <p class="intro-copy" id="hero-copy">把生活里细小的幸福拍下来。<br>一束光、一顿饭、一片天空，<br>都是值得记住的片刻。</p>
-    <div class="art" aria-hidden="true"><div class="art-glow"></div><div class="art-orb"></div><div class="art-ripple"></div><div class="art-ring"></div><div class="art-shimmer"></div><div class="art-spark"></div></div>
-    <div class="privacy-note"><span class="lock" aria-hidden="true"></span><div><b id="privacy-title">分享之前，尊重彼此的隐私。</b><p>所有公开内容均需授权及审核。</p></div></div>
-  </div></aside>
+  <aside class="intro" aria-label="栖迟宣传海报与社团介绍">
+    <figure class="poster"><img src="./xichi-poster.png" alt="栖迟宣传海报：雾蓝色柔光森林，树洞中闪耀着星光。XICHI THE TREE HOLE"></figure>
+    <div class="intro-inner">
+      <div class="eyebrow">汇佳 · 栖迟社团</div>
+      <h1 id="hero-title">Little things,<br><em>lasting light.</em></h1>
+      <p class="intro-en" id="hero-subtitle">日常的微光，也值得被收藏。</p>
+      <p class="intro-copy" id="hero-copy" hidden>收藏生活中细小的幸福。</p>
+      <div class="privacy-note"><span class="lock" aria-hidden="true">✦</span><div><b id="privacy-title">分享之前，尊重彼此的隐私。</b><p>所有公开内容均需授权及审核。</p></div></div>
+    </div>
+  </aside>
   <section class="content" id="public-content">
     <div id="write-panel" class="formpanel" hidden>
-      <div class="form-heading"><div><span class="small-en">LETTERS / PRIVATE JOURNAL</span><h2>写给树洞 <em>Dear Qichi.</em></h2><p>随心写下你的故事，选一种喜欢的署名方式。</p></div></div>
+      <div class="form-heading"><div><span class="small-en">PRIVATE LETTERS</span><h2><em>Dear Xichi.</em> 写给树洞</h2><p>随心写下你的故事，选一种喜欢的署名方式。</p></div></div>
       <form id="letter-form">
         <div class="field"><label for="letter-title">标题 <span>选填</span></label><input id="letter-title" maxlength="80" placeholder="给这封信起个名字"></div>
         <div class="field"><label for="letter-body">你的来信 *</label><textarea id="letter-body" maxlength="3000" required placeholder="亲爱的树洞，今天我想说……" rows="6"></textarea><p class="counter" id="letter-count">0 / 3000</p></div>
@@ -44,11 +46,11 @@
       </form>
     </div>
     <div id="read-panel" class="archive-panel" hidden>
-      <div class="form-heading"><div><span class="small-en">LETTERS FROM THE TREE HOLE</span><h2>树洞来信 <em>Letters.</em></h2><p>经过投稿者授权、社团审核的故事。</p></div><button class="secondary" id="letters-refresh">刷新</button></div>
+      <div class="form-heading"><div><span class="small-en">THE LETTERS</span><h2><em>Letters.</em> 树洞来信</h2><p>经过投稿者授权、社团审核的故事。</p></div><button class="secondary" id="letters-refresh">刷新</button></div>
       <div id="letter-feed" class="post-list" aria-live="polite"></div><button id="letters-more" class="secondary load-more" hidden>加载更多</button>
     </div>
     <div id="moments-panel" class="moments-panel">
-      <div class="moments-heading"><div><span class="small-en">MOMENTS / PHOTO DIARY</span><h2>小确幸 <em>Moments.</em></h2><p>收藏日常中那些让你感到幸福的瞬间。</p></div><button class="primary inline" id="compose-toggle" type="button">＋ 发布</button></div>
+      <div class="moments-heading"><div><span class="small-en">PHOTO DIARY</span><h2><em>Moments.</em> 小确幸</h2><p>收藏日常中那些让你感到幸福的瞬间。</p></div><button class="primary inline" id="compose-toggle" type="button">＋ 分享瞬间</button></div>
       <form id="moment-form" class="moment-composer" hidden>
         <div class="composer-head"><h3>Share a little happiness.</h3><span id="photo-count">0 / 9</span></div>
         <label for="moment-caption">照片故事 · Caption（选填）</label><textarea id="moment-caption" maxlength="1000" rows="3" placeholder="今天的幸福是……"></textarea>
@@ -65,11 +67,11 @@
 </main>
 <main class="admin-main" id="admin-main" hidden>
   <div class="login-wrap" id="admin-login">
-    <div class="login-card"><p class="small-en">QICHI CLUB · ADMIN</p><h1>社团管理 <em>Studio</em></h1><p>仅允许经学校授权并由 Firebase 管理员名单批准的账户进入。</p><form id="admin-login-form"><div class="field"><label for="admin-email">管理员邮箱</label><input type="email" id="admin-email" required autocomplete="username" placeholder="admin@example.com"></div><div class="field"><label for="admin-password">管理员密码</label><input type="password" id="admin-password" required autocomplete="current-password" placeholder="输入 Firebase Auth 管理员密码"></div><p role="status" class="form-notice" id="admin-login-notice"></p><button type="submit" id="admin-login-submit" class="primary">进入管理后台</button></form></div>
+    <div class="login-card"><p class="small-en">XICHI CLUB · ADMIN</p><h1><em>Studio.</em> 社团管理</h1><p>仅限获得授权的社团管理员登录。</p><form id="admin-login-form"><div class="field"><label for="admin-email">管理员邮箱</label><input type="email" id="admin-email" required autocomplete="username" placeholder="admin@example.com"></div><div class="field"><label for="admin-password">管理员密码</label><input type="password" id="admin-password" required autocomplete="current-password" placeholder="请输入密码"></div><p role="status" class="form-notice" id="admin-login-notice"></p><button type="submit" id="admin-login-submit" class="primary">进入管理后台</button></form></div>
   </div>
   <section id="admin-dashboard" hidden>
     <div class="admin-module-tabs"><button class="secondary" data-admin-tab="moments">照片帖 Moments</button><button class="secondary" data-admin-tab="letters">文字来信 Letters</button><button class="secondary" id="admin-signout">退出管理</button></div>
-    <div class="admin-heading"><div><div class="small-en">QICHI / MODERATION STUDIO</div><h1 id="admin-heading">照片帖管理 <em>Moments.</em></h1><p>审核投稿、保护隐私，并决定是否公开获得授权的内容。</p></div><button class="secondary" id="admin-refresh">刷新</button></div>
+    <div class="admin-heading"><div><div class="small-en">XICHI / MODERATION STUDIO</div><h1 id="admin-heading">照片帖管理 <em>Moments.</em></h1><p>审核投稿、保护隐私，并决定是否公开获得授权的内容。</p></div><button class="secondary" id="admin-refresh">刷新</button></div>
     <div class="stats" id="admin-stats"></div><p id="admin-notice" class="form-notice" role="status"></p>
     <div class="admin-grid"><div class="inbox"><div class="inbox-tools"><input type="search" id="admin-search" placeholder="搜索已加载的内容或署名"><select id="admin-filter" aria-label="筛选状态"><option value="all">全部</option><option value="pending">待审核</option><option value="reviewed">已审阅</option><option value="published">已公开</option></select></div><p class="inbox-count" id="admin-count"></p><div id="admin-list" class="inbox-list"></div><button class="secondary load-more" id="admin-more" hidden>加载更多</button></div><div id="admin-detail" class="detail"></div></div>
     <p class="admin-privacy">仅查看履职必要内容，不得转发私密来信及未授权的照片。删除不会撤回他人在此前保存的截图或副本。</p>
