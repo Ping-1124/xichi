@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function visitor() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+  function admin() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password' && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true; }
+  function signature(d) { return d.authorType in ['anonymous','nickname','realname'] && d.authorName is string && d.authorName.size() <= 40 && ((d.authorType == 'anonymous' && d.authorName == '') || (d.authorType != 'anonymous' && d.authorName.size() > 0)); }
+  function common(d) { return d.owner == request.auth.uid && d.status == 'pending' && d.createdAt == request.time && d.consent is bool && signature(d); }
+  function rate(kind,id) { let r = getAfter(/databases/$(database)/documents/rateLimits/$(request.auth.uid)).data; return r.at == request.time && r.kind == kind && r.postId == id; }
+  function thumb(l,i) { return l.size() <= i || (l[i] is bytes && l[i].size() > 0 && l[i].size() <= 18432); }
+  function validThumbs(d) { return d.imageCount is int && d.imageCount >= 1 && d.imageCount <= 9 && d.thumbs is list && d.thumbs.size() == d.imageCount && thumb(d.thumbs,0) && thumb(d.thumbs,1) && thumb(d.thumbs,2) && thumb(d.thumbs,3) && thumb(d.thumbs,4) && thumb(d.thumbs,5) && thumb(d.thumbs,6) && thumb(d.thumbs,7) && thumb(d.thumbs,8); }
+  function immutableReview() { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt']) && request.resource.data.status in ['reviewed','published'] && request.resource.data.reviewedAt == request.time && (request.resource.data.status != 'published' || resource.data.consent == true); }
+  function validRate(uid) {
+   let d = request.resource.data;
+   return visitor() && request.auth.uid == uid && d.keys().hasOnly(['at','kind','postId']) && d.keys().hasAll(['at','kind','postId']) && d.at == request.time && d.kind in ['letters','moments'] && d.postId is string && !exists(/databases/$(database)/documents/$(d.kind)/$(d.postId)) && getAfter(/databases/$(database)/documents/$(d.kind)/$(d.postId)).data.owner == uid;
+  }
+  function validIndex(i,n) {return (i=='0' && n>=1)||(i=='1' && n>=2)||(i=='2' && n>=3)||(i=='3' && n>=4)||(i=='4' && n>=5)||(i=='5' && n>=6)||(i=='6' && n>=7)||(i=='7' && n>=8)||(i=='8' && n>=9);}
+  match /admins/{uid} {
+   allow get: if request.auth != null && request.auth.uid == uid && request.auth.token.firebase.sign_in_provider == 'password';
+   allow list,write: if false;
+  }
+  match /rateLimits/{uid} {
+   allow create: if validRate(uid);
+   allow update: if validRate(uid) && resource.data.at + duration.value(20,'s') <= request.time;
+   allow read,delete: if false;
+  }
+  match /letters/{id} {
+   allow create: if visitor() && request.resource.data.keys().hasOnly(['owner','status','createdAt','consent','authorType','authorName','title','body']) && request.resource.data.keys().hasAll(['owner','status','createdAt','consent','authorType','authorName','title','body']) && common(request.resource.data) && request.resource.data.title is string && request.resource.data.title.size() <= 80 && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 3000 && rate('letters',id);
+   allow read,delete: if admin();
+   allow update: if admin() && immutableReview();
+  }
+  match /moments/{id} {
+   allow create: if visitor() && request.resource.data.keys().hasOnly(['owner','status','createdAt','consent','authorType','authorName','caption','imageCount','thumbs']) && request.resource.data.keys().hasAll(['owner','status','createdAt','consent','authorType','authorName','caption','imageCount','thumbs']) && common(request.resource.data) && request.resource.data.consent == true && request.resource.data.caption is string && request.resource.data.caption.size() <= 1000 && validThumbs(request.resource.data) && rate('moments',id);
+   allow read,delete: if admin();
+   allow update: if admin() && immutableReview();
+   match /photos/{idx} {
+    allow get: if exists(/databases/$(database)/documents/publicMoments/$(id)) || admin();
+    allow list: if false;
+    allow create: if visitor() && getAfter(/databases/$(database)/documents/moments/$(id)).data.createdAt == request.time && getAfter(/databases/$(database)/documents/moments/$(id)).data.owner == request.auth.uid && validIndex(idx,getAfter(/databases/$(database)/documents/moments/$(id)).data.imageCount) && request.resource.data.keys().hasOnly(['image']) && request.resource.data.image is bytes && request.resource.data.image.size() > 0 && request.resource.data.image.size() <= 184320;
+    allow update: if false;
+    allow delete: if admin();
+   }
+  }
+  match /publicLetters/{id} {
+   allow get: if true;
+   allow list: if request.query.limit <= 20;
+   allow create,update: if admin() && getAfter(/databases/$(database)/documents/letters/$(id)).data.status == 'published' && getAfter(/databases/$(database)/documents/letters/$(id)).data.consent == true && request.resource.data.keys().hasOnly(['authorType','authorName','createdAt','publishedAt','title','body']);
+   allow delete: if admin();
+  }
+  match /publicMoments/{id} {
+   allow get: if true;
+   allow list: if request.query.limit <= 20;
+   allow create,update: if admin() && getAfter(/databases/$(database)/documents/moments/$(id)).data.status == 'published' && getAfter(/databases/$(database)/documents/moments/$(id)).data.consent == true && request.resource.data.keys().hasOnly(['authorType','authorName','createdAt','publishedAt','caption','imageCount','thumbs']) && validThumbs(request.resource.data);
+   allow delete: if admin();
+  }
+ }
+}

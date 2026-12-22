@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {signature,validateLetter,validateMoment,configured,MAX_PHOTOS,MAX_IMAGE,MAX_THUMB,author} from '../src/model.js';
+test('signature handles anonymous, nickname, real name',()=>{assert.deepEqual(signature('anonymous','secret'),{authorType:'anonymous',authorName:''});assert.equal(signature('nickname','  Star  ').authorName,'Star');assert.equal(signature('realname','张三').authorName,'张三');assert.throws(()=>signature('nickname',' '));assert.throws(()=>signature('unknown'));assert.equal(author({authorType:'anonymous',authorName:'x'}),'匿名 Anonymous');});
+test('letters require text and enforce lengths',()=>{assert.deepEqual(validateLetter(' title ',' text '),{title:'title',body:'text'});assert.throws(()=>validateLetter('','  '));assert.throws(()=>validateLetter('a'.repeat(81),'ok'));assert.throws(()=>validateLetter('','a'.repeat(3001)));});
+test('moments require consent and between one and nine photos',()=>{assert.throws(()=>validateMoment('',[],true));assert.throws(()=>validateMoment('',Array(10),true));assert.throws(()=>validateMoment('',[1],false));assert.deepEqual(validateMoment(' hello ',Array(9),true),{caption:'hello',consent:true});assert.equal(MAX_PHOTOS,9);assert.equal(MAX_IMAGE,184320);assert.equal(MAX_THUMB,18432);});
+test('blank config prevents live submissions',()=>{assert.equal(configured({}),false);assert.equal(configured({apiKey:'a',authDomain:'b',projectId:'c',appId:'d'}),true);});
