@@ -7,8 +7,8 @@
   <meta name="description" content="汇佳栖迟社团：写下心事，收藏日常的微光。">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <script>try{const t=localStorage.getItem('qichi-theme');if(['light','dark','system'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
-  <script type="module" crossorigin src="./assets/index-hhMfjIbp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C0HPXWRZ.css">
+  <script type="module" crossorigin src="./assets/index-BUJFaMdH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DLJF_y12.css">
 </head>
 <body>
 <div class="ambient-background" aria-hidden="true"></div>
@@ -67,7 +67,7 @@
       <div class="moments-heading"><div><span class="small-en">MUSIC DIARY</span><h2><em>Echoes.</em> 回响</h2><p>有些心情，一首歌刚好说得清楚。</p></div><button class="primary inline" id="echo-compose" type="button">＋ 分享音乐</button></div>
       <form id="echo-form" class="moment-composer" hidden>
         <div class="composer-head"><h3>Let the music speak.</h3><span>网易云音乐</span></div>
-        <div class="field"><label for="echo-link">单曲链接 *</label><input id="echo-link" required maxlength="1500" placeholder="粘贴网易云音乐分享链接或歌曲 ID"><p class="guidance">短链接请先打开，再复制单曲页面地址。</p></div>
+        <div class="field"><label for="echo-link">单曲链接 *</label><input id="echo-link" required maxlength="1500" placeholder="粘贴网易云分享文案、单曲链接或歌曲 ID"><p id="echo-link-status" class="guidance" role="status">整段分享文案也可以直接粘贴。</p><div id="echo-short-help" class="echo-link-help" hidden><p>已识别短链接。请打开歌曲，将浏览器中的完整单曲网址复制回来，替换上方内容。</p><a id="echo-short-open" class="echo-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">打开歌曲链接 ↗</a></div><details class="echo-link-guide"><summary>如何获取完整单曲链接？</summary><ol><li>在网易云音乐中复制分享链接。</li><li>使用浏览器打开歌曲链接；若直接唤起 App，请在电脑端网易云网页版搜索并打开该单曲。</li><li>复制包含 <code>song?id=</code> 的地址，或直接输入数字歌曲 ID。</li></ol><p>例如：<code>https://music.163.com/song?id=123456</code>（仅格式示例）</p></details></div>
         <div class="echo-fields"><div class="field"><label for="echo-title">歌曲名 *</label><input id="echo-title" required maxlength="100" placeholder="Song title"></div><div class="field"><label for="echo-artist">歌手 *</label><input id="echo-artist" required maxlength="80" placeholder="Artist"></div></div>
         <button class="secondary" id="echo-preview-toggle" type="button">预览播放器</button><div id="echo-preview" class="echo-preview"></div>
         <div class="field"><label for="echo-message">推荐理由 / 心情 <span>选填</span></label><textarea id="echo-message" maxlength="1000" rows="3" placeholder="为什么想分享这首歌？"></textarea></div>
